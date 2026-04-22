@@ -4,155 +4,886 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cauchosur SpA | Pavimentos de caucho</title>
-  <meta name="description" content="Instalación de pavimento de caucho in situ para áreas infantiles, patios y espacios deportivos." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <meta
+    name="description"
+    content="Cauchosur SpA ofrece soluciones en pavimentos de caucho para patios, zonas infantiles, colegios, condominios y espacios recreativos."
+  />
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --surface:#ffffff;
+      --surface-2:#eef3f8;
+      --text:#17324d;
+      --muted:#5e7288;
+      --line:#d9e2ec;
+      --primary:#0f4c81;
+      --primary-2:#1d6fb8;
+      --accent:#25D366;
+      --shadow:0 12px 30px rgba(16,42,67,.10);
+      --radius:22px;
+      --radius-sm:14px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+
+    .container{
+      width:min(100% - 32px, var(--max));
+      margin-inline:auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(246,248,251,.86);
+      border-bottom:1px solid rgba(217,226,236,.8);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:76px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      letter-spacing:.2px;
+      color:var(--primary);
+      flex-shrink:0;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      font-size:1.1rem;
+      box-shadow:var(--shadow);
+    }
+
+    .brand span{
+      font-size:1.08rem;
+    }
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .menu a{
+      color:var(--muted);
+      font-weight:600;
+      transition:.2s ease;
+    }
+
+    .menu a:hover{
+      color:var(--primary);
+    }
+
+    .menu .btn-whatsapp{
+      color:#fff;
+    }
+
+    .hero{
+      padding:58px 0 38px;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;
+      align-items:stretch;
+    }
+
+    .hero-copy,
+    .hero-card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-copy{
+      padding: clamp(28px, 4vw, 52px);
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--surface-2);
+      color:var(--primary);
+      font-weight:700;
+      font-size:.92rem;
+      margin-bottom:18px;
+    }
+
+    h1,h2,h3,p{
+      margin:0;
+    }
+
+    h1{
+      font-size:clamp(2rem, 4vw, 3.5rem);
+      line-height:1.08;
+      letter-spacing:-.03em;
+      margin-bottom:18px;
+    }
+
+    .lead{
+      font-size:1.08rem;
+      color:var(--muted);
+      max-width:62ch;
+      margin-bottom:28px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:24px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:52px;
+      padding:0 20px;
+      border-radius:14px;
+      font-weight:800;
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      box-shadow:0 10px 22px rgba(15,76,129,.22);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      border-color:var(--line);
+      color:var(--primary);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--primary);
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .badge{
+      background:var(--surface-2);
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:.94rem;
+      font-weight:700;
+    }
+
+    .hero-card{
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      min-height:100%;
+      background:
+        radial-gradient(circle at top right, rgba(37,211,102,.10), transparent 35%),
+        linear-gradient(180deg, #ffffff 0%, #f3f7fb 100%);
+    }
+
+    .mock-surface{
+      border-radius:18px;
+      min-height:320px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(15,76,129,.95), rgba(29,111,184,.88)),
+        #0f4c81;
+      padding:24px;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .mock-surface::before,
+    .mock-surface::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.10);
+    }
+
+    .mock-surface::before{
+      width:180px;
+      height:180px;
+      top:-55px;
+      right:-35px;
+    }
+
+    .mock-surface::after{
+      width:120px;
+      height:120px;
+      bottom:-30px;
+      left:-25px;
+    }
+
+    .mock-label{
+      display:inline-block;
+      font-size:.82rem;
+      font-weight:800;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.12);
+      margin-bottom:18px;
+    }
+
+    .mock-title{
+      font-size:1.6rem;
+      line-height:1.2;
+      font-weight:800;
+      max-width:12ch;
+      margin-bottom:14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .mock-text{
+      color:rgba(255,255,255,.88);
+      max-width:28ch;
+      position:relative;
+      z-index:1;
+    }
+
+    .mini-points{
+      margin-top:18px;
+      display:grid;
+      gap:10px;
+      position:relative;
+      z-index:1;
+    }
+
+    .mini-points div{
+      padding:10px 12px;
+      border-radius:12px;
+      background:rgba(255,255,255,.12);
+      font-weight:700;
+    }
+
+    section{
+      padding:34px 0;
+    }
+
+    .section-head{
+      max-width:760px;
+      margin-bottom:24px;
+    }
+
+    .section-head .kicker{
+      color:var(--primary);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-size:.82rem;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .section-head h2{
+      font-size:clamp(1.65rem,3vw,2.5rem);
+      line-height:1.15;
+      margin-bottom:10px;
+      letter-spacing:-.02em;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:20px;
+    }
+
+    .card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      height:100%;
+    }
+
+    .card-icon{
+      width:52px;
+      height:52px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--surface-2),#fff);
+      border:1px solid var(--line);
+      color:var(--primary);
+      font-size:1.25rem;
+      margin-bottom:16px;
+    }
+
+    .card h3{
+      font-size:1.16rem;
+      margin-bottom:8px;
+    }
+
+    .card p{
+      color:var(--muted);
+    }
+
+    .about-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .about-panel{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .check-list{
+      display:grid;
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .check-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:var(--text);
+      font-weight:600;
+    }
+
+    .check{
+      flex:0 0 24px;
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:rgba(37,211,102,.16);
+      color:#128c4a;
+      font-size:.84rem;
+      margin-top:2px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .stat{
+      background:var(--surface-2);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px;
+    }
+
+    .stat strong{
+      display:block;
+      color:var(--primary);
+      font-size:1.5rem;
+      line-height:1;
+      margin-bottom:8px;
+    }
+
+    .cta{
+      padding:46px 0 64px;
+    }
+
+    .cta-box{
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;
+      border-radius:28px;
+      padding:clamp(28px,4vw,44px);
+      box-shadow:0 18px 40px rgba(15,76,129,.24);
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:24px;
+      align-items:center;
+    }
+
+    .cta-box p{
+      color:rgba(255,255,255,.88);
+      margin-top:10px;
+      max-width:55ch;
+    }
+
+    .cta-actions{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      gap:14px;
+    }
+
+    .btn-light{
+      background:#fff;
+      color:var(--primary);
+    }
+
+    .btn-outline-light{
+      border-color:rgba(255,255,255,.35);
+      color:#fff;
+      background:transparent;
+    }
+
+    footer{
+      padding:0 0 36px;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:.95rem;
+      border-top:1px solid var(--line);
+      padding-top:24px;
+    }
+
+    .mobile-toggle{
+      display:none;
+      width:46px;
+      height:46px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--primary);
+      font-size:1.1rem;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    @media (max-width: 980px){
+      .hero-wrap,
+      .about-wrap,
+      .cta-box{
+        grid-template-columns:1fr;
+      }
+
+      .grid-4{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .cta-actions{
+        justify-content:flex-start;
+      }
+    }
+
+    @media (max-width: 760px){
+      .mobile-toggle{
+        display:grid;
+        place-items:center;
+      }
+
+      .menu{
+        position:absolute;
+        top:76px;
+        left:16px;
+        right:16px;
+        background:rgba(255,255,255,.98);
+        border:1px solid var(--line);
+        border-radius:18px;
+        box-shadow:var(--shadow);
+        padding:14px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+      }
+
+      .menu.open{
+        display:flex;
+      }
+
+      .menu a{
+        padding:12px 10px;
+        border-radius:12px;
+      }
+
+      .menu a:hover{
+        background:var(--surface-2);
+      }
+
+      .grid-3,
+      .grid-4{
+        grid-template-columns:1fr;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding-top:26px;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .about-panel,
+      .card{
+        padding:22px;
+      }
+
+      .actions,
+      .cta-actions{
+        flex-direction:column;
+      }
+
+      .btn{
+        width:100%;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="#inicio" class="logo">Cauchosur<span>.cl</span></a>
-      <nav class="main-nav">
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="Ir al inicio">
+        <div class="brand-mark">C</div>
+        <span>Cauchosur SpA</span>
+      </a>
+
+      <button class="mobile-toggle" id="menuToggle" aria-label="Abrir menú">
+        ☰
+      </button>
+
+      <nav class="menu" id="menu">
         <a href="#nosotros">Nosotros</a>
         <a href="#servicios">Servicios</a>
         <a href="#beneficios">Beneficios</a>
         <a href="#contacto">Contacto</a>
+        <a
+          class="btn btn-primary btn-whatsapp"
+          href="https://wa.me/56966529357?text=Hola%20Cauchosur%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
       </nav>
-      <a class="btn btn-primary nav-cta" href="https://wa.me/56966529357" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
+    <section class="hero">
+      <div class="container hero-wrap">
         <div class="hero-copy">
-          <span class="eyebrow">Soluciones seguras y duraderas</span>
-          <h1>Pavimento de caucho para espacios que necesitan seguridad y confianza</h1>
-          <p>
+          <div class="eyebrow">Soluciones seguras y duraderas</div>
+          <h1>Pavimentos de caucho para espacios que necesitan seguridad y confianza</h1>
+          <p class="lead">
             En Cauchosur SpA desarrollamos soluciones en caucho para patios, zonas infantiles,
             áreas recreativas y proyectos personalizados, con una propuesta clara, rápida y profesional.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contacto">Solicitar cotización</a>
-            <a class="btn btn-secondary" href="https://wa.me/56966529357" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+
+          <div class="actions">
+            <a
+              href="https://wa.me/56966529357?text=Hola%20Cauchosur%2C%20quiero%20cotizar%20un%20proyecto."
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar cotización
+            </a>
+            <a href="#contacto" class="btn btn-secondary">
+              Ver contacto
+            </a>
           </div>
-          <ul class="hero-points">
-            <li>Instalación profesional</li>
-            <li>Terminación limpia</li>
-            <li>Atención rápida</li>
-          </ul>
+
+          <div class="badges">
+            <span class="badge">Instalación profesional</span>
+            <span class="badge">Terminación limpia</span>
+            <span class="badge">Atención rápida</span>
+          </div>
         </div>
-        <div class="hero-card">
+
+        <div class="hero-card" aria-hidden="true">
           <div class="mock-surface">
-            <div class="surface-badge">Proyecto de prueba</div>
-            <h3>Piso de caucho in situ</h3>
-            <p>Ideal para zonas infantiles, patios, colegios y condominios.</p>
-            <div class="chips">
-              <span>Antideslizante</span>
-              <span>Resistente</span>
-              <span>Fácil mantención</span>
+            <div class="mock-label">Caucho in situ</div>
+            <div class="mock-title">Superficie continua, segura y resistente</div>
+            <div class="mock-text">
+              Ideal para patios, colegios, áreas infantiles, condominios y espacios recreativos.
+            </div>
+            <div class="mini-points">
+              <div>Antideslizante</div>
+              <div>Alta resistencia</div>
+              <div>Fácil mantención</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="nosotros">
-      <div class="container two-col">
-        <div>
-          <span class="section-tag">Nosotros</span>
-          <h2>Una web simple para probar tu dominio y empezar a vender</h2>
+    <section id="nosotros">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Nosotros</div>
+          <h2>Experiencia, seguridad y soluciones a medida</h2>
           <p>
-            Esta versión de prueba está pensada para que la subas a GitHub Pages y veas cómo se
-            vería Cauchosur.cl en computador y celular. Después podemos reemplazar textos,
-            agregar fotos reales, proyectos y formulario.
+            En Cauchosur SpA nos especializamos en pavimentos de caucho para distintos tipos de espacios,
+            priorizando seguridad, resistencia y una terminación profesional en cada proyecto.
           </p>
         </div>
-        <div class="info-boxes">
-          <article>
-            <strong>Diseño responsivo</strong>
-            <p>Se adapta a celular, tablet y escritorio.</p>
-          </article>
-          <article>
-            <strong>Subida fácil</strong>
-            <p>Puedes publicarla gratis desde tu cuenta de GitHub.</p>
-          </article>
-          <article>
-            <strong>Lista para editar</strong>
-            <p>Solo cambias textos, colores e imágenes.</p>
-          </article>
+
+        <div class="about-wrap">
+          <div class="about-panel">
+            <h3>Trabajamos con enfoque práctico y comercial</h3>
+            <p style="color: var(--muted); margin-top: 10px;">
+              Nuestro objetivo es entregar soluciones funcionales y duraderas para áreas infantiles,
+              patios de colegios, condominios, zonas recreativas y superficies que requieren mayor seguridad.
+            </p>
+
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check">✓</div>
+                <div>Evaluación según uso del espacio y tipo de superficie.</div>
+              </div>
+              <div class="check-item">
+                <div class="check">✓</div>
+                <div>Propuestas claras para proyectos pequeños y medianos.</div>
+              </div>
+              <div class="check-item">
+                <div class="check">✓</div>
+                <div>Atención directa para coordinar cotización e instalación.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-panel">
+            <h3>Lo que buscamos transmitir en cada obra</h3>
+            <p style="color: var(--muted); margin-top: 10px;">
+              Más que una superficie, buscamos entregar confianza, orden y una solución que se vea bien
+              y funcione correctamente en el tiempo.
+            </p>
+
+            <div class="stats">
+              <div class="stat">
+                <strong>Seguridad</strong>
+                <span>Superficies pensadas para proteger zonas de tránsito y juego.</span>
+              </div>
+              <div class="stat">
+                <strong>Durabilidad</strong>
+                <span>Material resistente para uso frecuente y exposición exterior.</span>
+              </div>
+              <div class="stat">
+                <strong>Rapidez</strong>
+                <span>Contacto ágil para avanzar con cotización y coordinación.</span>
+              </div>
+              <div class="stat">
+                <strong>Imagen</strong>
+                <span>Terminaciones limpias y presentación profesional.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="servicios">
+    <section id="servicios">
       <div class="container">
-        <span class="section-tag">Servicios</span>
-        <h2>Ejemplo de servicios para mostrar</h2>
-        <div class="cards">
+        <div class="section-head">
+          <div class="kicker">Servicios</div>
+          <h2>Soluciones en caucho para distintos espacios</h2>
+          <p>
+            Adaptamos cada proyecto según sus medidas, uso, condiciones de instalación
+            y nivel de exigencia del espacio.
+          </p>
+        </div>
+
+        <div class="grid-3">
           <article class="card">
+            <div class="card-icon">◼</div>
             <h3>Caucho in situ</h3>
-            <p>Superficie continua, segura y visualmente atractiva para distintas áreas.</p>
+            <p>
+              Superficie continua, segura y visualmente limpia, ideal para áreas infantiles,
+              patios, colegios, condominios y espacios recreativos.
+            </p>
           </article>
+
           <article class="card">
+            <div class="card-icon">▦</div>
             <h3>Palmetas de caucho</h3>
-            <p>Solución modular para proyectos que requieren instalación rápida y ordenada.</p>
+            <p>
+              Solución modular para proyectos que requieren instalación rápida, mantención simple
+              y una presentación ordenada.
+            </p>
           </article>
+
           <article class="card">
+            <div class="card-icon">✦</div>
             <h3>Proyectos personalizados</h3>
-            <p>Asesoría según medidas, uso del espacio y tipo de superficie existente.</p>
+            <p>
+              Evaluamos medidas, superficie existente y objetivo del espacio para proponer
+              la alternativa más conveniente para cada cliente.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="beneficios">
+    <section id="beneficios">
       <div class="container">
-        <span class="section-tag">Beneficios</span>
-        <h2>Lo que una página como esta puede comunicar</h2>
-        <div class="benefits-grid">
-          <div class="benefit">
-            <h3>Seguridad</h3>
-            <p>Textos claros para reforzar protección, estabilidad y confianza.</p>
-          </div>
-          <div class="benefit">
-            <h3>Rapidez</h3>
-            <p>Llamados a la acción visibles para cotizar y contactar al instante.</p>
-          </div>
-          <div class="benefit">
-            <h3>Imagen profesional</h3>
-            <p>Diseño limpio, moderno y fácil de leer desde cualquier dispositivo.</p>
-          </div>
-          <div class="benefit">
-            <h3>Escalable</h3>
-            <p>Luego se le puede añadir galería, mapa, testimonios y más secciones.</p>
-          </div>
+        <div class="section-head">
+          <div class="kicker">Beneficios</div>
+          <h2>Por qué elegir pavimentos de caucho</h2>
+          <p>
+            Una buena superficie no solo mejora la imagen del lugar: también aporta seguridad,
+            resistencia y mejor experiencia de uso.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-icon">✓</div>
+            <h3>Mayor seguridad</h3>
+            <p>
+              Superficies más amigables para zonas de circulación, juego y uso frecuente.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⬢</div>
+            <h3>Alta resistencia</h3>
+            <p>
+              Material durable, apto para exterior y preparado para un uso constante.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✦</div>
+            <h3>Fácil mantención</h3>
+            <p>
+              Limpieza simple y buena conservación con el paso del tiempo.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">→</div>
+            <h3>Instalación profesional</h3>
+            <p>
+              Proceso ordenado, atención rápida y terminaciones limpias en cada proyecto.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section cta-section" id="contacto">
-      <div class="container cta-box">
-        <div>
-          <span class="section-tag">Contacto</span>
-          <h2>¿Quieres cotizar o seguir mejorando esta web?</h2>
-          <p>Esta demo ya sirve para hacer una primera publicación de prueba en GitHub Pages.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://wa.me/56966529357" target="_blank" rel="noopener">Escribir a WhatsApp</a>
-          <a class="btn btn-secondary" href="mailto:contacto@cauchosur.cl">contacto@cauchosur.cl</a>
+    <section id="contacto" class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="kicker" style="color: rgba(255,255,255,.82);">Contacto</div>
+            <h2 style="margin:0; font-size:clamp(1.8rem,3vw,2.7rem); line-height:1.1;">
+              Solicita tu cotización
+            </h2>
+            <p>
+              Cuéntanos tu proyecto y te ayudaremos a encontrar la mejor solución en pavimentos
+              de caucho para tu espacio.
+            </p>
+            <p style="margin-top:12px;">
+              <strong>WhatsApp:</strong> +56 9 6652 9357<br />
+              <strong>Correo:</strong> contacto@cauchosur.cl
+            </p>
+          </div>
+
+          <div class="cta-actions">
+            <a
+              href="https://wa.me/56966529357?text=Hola%20Cauchosur%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n."
+              class="btn btn-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+            <a href="mailto:contacto@cauchosur.cl" class="btn btn-outline-light">
+              Enviar correo
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-wrap">
-      <p>© 2026 Cauchosur SpA. Sitio de prueba.</p>
-      <p>Diseño inicial para GitHub Pages.</p>
+  <footer>
+    <div class="container footer">
+      <div>© 2026 Cauchosur SpA. Todos los derechos reservados.</div>
+      <div>Pavimentos de caucho para espacios seguros y duraderos.</div>
     </div>
   </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('open');
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+      });
+    });
+  </script>
 </body>
 </html>
